@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft at War</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #c8c8c8;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(28, 58, 28, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(28, 58, 28, 0.1) 0%, transparent 20%);
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .language-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #2d4a2d;
+            color: #c8c8c8;
+            border: 1px solid #5a5a5a;
+            padding: 8px 15px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+        
+        .language-toggle:hover {
+            background: #3a5a3a;
+            border-color: #7a7a7a;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            border-bottom: 2px solid #2d4a2d;
+            background: 
+                linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.9)),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%232d4a2d" x="0" y="0" width="100" height="100"/><path fill="%233a5a3a" d="M0 0L100 100M100 0L0 100"/></svg>');
+            background-size: cover;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: #c8c8c8;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px #000;
+            font-weight: 900;
+        }
+        
+        .ip-address {
+            font-size: 1.8rem;
+            background: rgba(45, 74, 45, 0.7);
+            padding: 12px 25px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 10px 0;
+            border: 1px solid #5a5a5a;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(45, 74, 45, 0.5);
+        }
+        
+        .modpack-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .modpack-option {
+            background: 
+                linear-gradient(rgba(20, 20, 20, 0.9), rgba(20, 20, 20, 0.9)),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50"><rect fill="%232d4a2d" x="0" y="0" width="50" height="50"/><path fill="%233a5a3a" d="M0 0L50 50M50 0L0 50"/></svg>');
+            border: 1px solid #5a5a5a;
+            border-radius: 5px;
+            padding: 25px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .modpack-option::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #2d4a2d;
+        }
+        
+        .modpack-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+            border-color: #7a7a7a;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #c8c8c8;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #5a5a5a;
+            padding-bottom: 10px;
+        }
+        
+        .download-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .download-link {
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 3px;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .download-link::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .download-link:hover::before {
+            left: 100%;
+        }
+        
+        .download-link:hover {
+            transform: scale(1.03);
+            border-color: rgba(255,255,255,0.3);
+        }
+        
+        .modrinth {
+            background: #2d4a2d;
+        }
+        
+        .modrinth:hover {
+            background: #3a5a3a;
+        }
+        
+        .curseforge {
+            background: #5a2d2d;
+        }
+        
+        .curseforge:hover {
+            background: #6a3a3a;
+        }
+        
+        .mods-only {
+            background: #2d2d4a;
+        }
+        
+        .mods-only:hover {
+            background: #3a3a5a;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #7a7a7a;
+            font-size: 0.9rem;
+            border-top: 1px solid #5a5a5a;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .ip-address {
+                font-size: 1.4rem;
+            }
+            
+            .language-toggle {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="language-toggle" id="languageToggle">English</button>
+        
+        <header>
+            <h1 id="title">Minecraft at War</h1>
+            <div class="ip-address" id="ipText">IP: gmz_.exaroton.me</div>
+        </header>
+        
+        <main>
+            <div class="modpack-section">
+                <div class="modpack-option">
+                    <h2 id="powerfulPcTitle">Versione per PC Potenti</h2>
+                    <div class="download-links">
+                        <a href="https://files.fm/f/n8mhuxper3" class="download-link modrinth" id="powerfulModrinth">Modrinth</a>
+                        <a href="https://files.fm/f/ngrn64fezh" class="download-link curseforge" id="powerfulCurseforge">CurseForge</a>
+                        <a href="https://files.fm/f/gq2qdt85vd" class="download-link mods-only" id="powerfulMods">Solo Mod</a>
+                    </div>
+                </div>
+                
+                <div class="modpack-option">
+                    <h2 id="standardPcTitle">Versione per PC Standard</h2>
+                    <div class="download-links">
+                        <a href="https://files.fm/f/xc486j522s" class="download-link modrinth" id="standardModrinth">Modrinth</a>
+                        <a href="https://files.fm/f/6bp93jejrv" class="download-link curseforge" id="standardCurseforge">CurseForge</a>
+                        <a href="https://files.fm/f/6bp93jejrv" class="download-link mods-only" id="standardMods">Solo Mod</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p id="footerText">Minecraft at War - Un server di battaglia epico</p>
+        </footer>
+    </div>
+
+    <script>
+        // Testi in italiano
+        const italianText = {
+            title: "Minecraft at War",
+            ipText: "IP: gmz_.exaroton.me",
+            powerfulPcTitle: "Versione per PC Potenti",
+            standardPcTitle: "Versione per PC Standard",
+            powerfulModrinth: "Modrinth",
+            powerfulCurseforge: "CurseForge",
+            powerfulMods: "Solo Mod",
+            standardModrinth: "Modrinth",
+            standardCurseforge: "CurseForge",
+            standardMods: "Solo Mod",
+            footerText: "Minecraft at War - Un server di battaglia epico",
+            languageToggle: "English"
+        };
+        
+        // Testi in inglese
+        const englishText = {
+            title: "Minecraft at War",
+            ipText: "IP: gmz_.exaroton.me",
+            powerfulPcTitle: "Version for Powerful PCs",
+            standardPcTitle: "Version for Standard PCs",
+            powerfulModrinth: "Modrinth",
+            powerfulCurseforge: "CurseForge",
+            powerfulMods: "Mods Only",
+            standardModrinth: "Modrinth",
+            standardCurseforge: "CurseForge",
+            standardMods: "Mods Only",
+            footerText: "Minecraft at War - An epic battle server",
+            languageToggle: "Italiano"
+        };
+        
+        let currentLanguage = 'italian';
+        const languageToggle = document.getElementById('languageToggle');
+        
+        // Funzione per cambiare lingua
+        function toggleLanguage() {
+            const texts = currentLanguage === 'italian' ? englishText : italianText;
+            
+            // Aggiorna tutti i testi
+            document.getElementById('title').textContent = texts.title;
+            document.getElementById('ipText').textContent = texts.ipText;
+            document.getElementById('powerfulPcTitle').textContent = texts.powerfulPcTitle;
+            document.getElementById('standardPcTitle').textContent = texts.standardPcTitle;
+            document.getElementById('powerfulModrinth').textContent = texts.powerfulModrinth;
+            document.getElementById('powerfulCurseforge').textContent = texts.powerfulCurseforge;
+            document.getElementById('powerfulMods').textContent = texts.powerfulMods;
+            document.getElementById('standardModrinth').textContent = texts.standardModrinth;
+            document.getElementById('standardCurseforge').textContent = texts.standardCurseforge;
+            document.getElementById('standardMods').textContent = texts.standardMods;
+            document.getElementById('footerText').textContent = texts.footerText;
+            languageToggle.textContent = texts.languageToggle;
+            
+            // Cambia la lingua corrente
+            currentLanguage = currentLanguage === 'italian' ? 'english' : 'italian';
+        }
+        
+        // Aggiungi l'event listener al pulsante
+        languageToggle.addEventListener('click', toggleLanguage);
+    </script>
+</body>
+</html>
